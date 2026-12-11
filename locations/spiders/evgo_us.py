@@ -55,7 +55,6 @@ class EvgoUSSpider(SitemapSpider):
     name = "evgo_us"
     item_attributes = {"brand": "EVgo", "brand_wikidata": "Q61803820"}
     sitemap_urls = ["https://www.evgo.com/find-a-charger/sites-sitemap.xml"]
-    requires_proxy = "US"  # Vercel security checkpoint blocks datacentre IPs
     custom_settings = {"USER_AGENT": BROWSER_DEFAULT, "ROBOTSTXT_OBEY": False}
 
     def parse(self, response: Response, **kwargs: Any) -> Iterator[Feature]:

@@ -15,7 +15,6 @@ class RomanOriginalsGBSpider(Spider):
     name = "roman_originals_gb"
     item_attributes = {"brand": "Roman Originals", "brand_wikidata": "Q94579553"}
     start_urls = ["https://www.roman.co.uk/store-locator"]
-    requires_proxy = "GB"
 
     def parse(self, response: Response, **kwargs: Any) -> Any:
         graph = json.loads(response.xpath('//script[@type="application/ld+json"]/text()').get())["@graph"]
